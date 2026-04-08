@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM Primer</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #0f0f0f;
+      color: #e2e2e2;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.75;
+      padding: 24px 20px 60px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 36px;
+    }
+
+    header p.label {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #666;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    header .subtitle {
+      font-size: 15px;
+      color: #888;
+    }
+
+    h2 {
+      font-size: 18px;
+      font-weight: 650;
+      color: #c8c8c8;
+      margin-top: 36px;
+      margin-bottom: 10px;
+      border-left: 3px solid #3a7bd5;
+      padding-left: 12px;
+    }
+
+    p {
+      margin-bottom: 16px;
+      color: #d0d0d0;
+    }
+
+    .callout {
+      background-color: #1a1a2e;
+      border: 1px solid #2a2a4a;
+      border-left: 4px solid #3a7bd5;
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin: 24px 0;
+      font-size: 15px;
+      color: #b0b8d0;
+    }
+
+    .callout strong {
+      color: #7aa8e8;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0;
+    }
+
+    .tag {
+      background-color: #1e1e1e;
+      border: 1px solid #333;
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 13px;
+      color: #aaa;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid #222;
+      font-size: 13px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <p class="label">A Quick Primer</p>
+    <h1>How Large Language Models Actually Work</h1>
+    <p class="subtitle">Plain-language fundamentals for the curious non-engineer.</p>
+  </header>
+
+  <div class="tag-row">
+    <span class="tag">AI</span>
+    <span class="tag">LLMs</span>
+    <span class="tag">Probabilistic</span>
+    <span class="tag">Transformers</span>
+  </div>
+
+  <h2>What Is an LLM?</h2>
+  <p>A Large Language Model — LLM for short — is a type of artificial intelligence trained to understand and generate human language. Models like GPT-4, Claude, and Gemini are all LLMs. The "large" part refers to scale: billions of parameters, trained on enormous amounts of text drawn from the internet, books, code, and more.</p>
+  <p>Think of an LLM not as a database that looks things up, but as a system that has internalized patterns in language so deeply that it can generate fluent, contextually appropriate responses from scratch.</p>
+
+  <h2>How Training Works</h2>
+  <p>Training an LLM is a process of repeated prediction. The model is shown vast amounts of text and asked, over and over: given everything before this word, what comes next? Each time it gets it wrong, its internal parameters are adjusted slightly. Do this billions of times across trillions of words, and the model develops a remarkably rich representation of language, facts, reasoning, and style.</p>
+  <p>This is called self-supervised learning — no human needs to label every example. The text itself provides the signal.</p>
+
+  <div class="callout">
+    <strong>Key insight:</strong> An LLM doesn't "know" things the way a search engine retrieves them. It has compressed statistical patterns from its training data into weights — billions of numbers — and uses those weights to generate responses on the fly.
+  </div>
+
+  <h2>Probabilistic, Not Deterministic</h2>
+  <p>This is the most important conceptual shift for newcomers. Most software is <strong>deterministic</strong>: given the same input, you always get the same output. A calculator, a spreadsheet formula, a database query — they behave predictably and consistently.</p>
+  <p>LLMs are <strong>probabilistic</strong>. When generating a response, the model doesn't pick a single "correct" next word — it assigns a probability to every possible word in its vocabulary, then samples from that distribution. This is why asking an LLM the same question twice can produce different answers. The model is drawing from a weighted probability space, not executing a fixed rule.</p>
+  <p>A setting called <strong>temperature</strong> controls how much randomness is introduced at this sampling step. Low temperature (near zero) makes the model always pick the highest-probability token — responses become repetitive and predictable. High temperature makes it sample more freely — responses become more creative, but also more prone to errors or tangents. Most production systems run somewhere in the middle.</p>
+
+  <div class="callout">
+    <strong>Analogy:</strong> Imagine autocomplete on your phone, but trained on the entire internet, with the ability to maintain context across thousands of words. That's the basic mechanic — scaled up enormously.
+  </div>
+
+  <h2>The Transformer Architecture</h2>
+  <p>Modern LLMs are built on a design called the <strong>Transformer</strong>, introduced by Google researchers in 2017. The key innovation is a mechanism called <strong>attention</strong> — it allows the model to weigh the relevance of every word in the input against every other word simultaneously. This is what lets an LLM understand that "it" in a long sentence refers to something mentioned five sentences ago.</p>
+  <p>Before Transformers, language models processed text sequentially, word by word. Attention made parallelization possible, which made scale possible, which made modern LLMs possible.</p>
+
+  <h2>What LLMs Are Good At</h2>
+  <p>Synthesis, summarization, drafting, reasoning through ambiguous problems, translating between formats or styles, writing code, and explaining complex ideas. They excel at tasks where the output is language and where context and nuance matter.</p>
+
+  <h2>Where They Fall Short</h2>
+  <p>LLMs don't have memory across conversations by default. They can hallucinate — generate confident-sounding statements that are factually wrong. They don't know what happened after their training cutoff. And because they're probabilistic, they can be inconsistent. These aren't bugs to be patched so much as structural properties of how they work.</p>
+
+  <div class="callout">
+    <strong>Rule of thumb:</strong> Trust an LLM's reasoning process more than its recall of specific facts. Verify anything that matters before acting on it.
+  </div>
+
+  <h2>The Bottom Line</h2>
+  <p>LLMs are pattern engines trained on human language at massive scale. They generate responses by sampling from learned probability distributions — which makes them flexible, creative, and occasionally wrong. Understanding that probabilistic core is the key to using them well: they're powerful thinking partners, not infallible oracles.</p>
+
+  <footer>
+    Written with Kilby &middot; April 2026
+  </footer>
+
+</body>
+</html>
